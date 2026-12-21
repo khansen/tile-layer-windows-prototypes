@@ -81,6 +81,8 @@ ReleaseDC(TileForm->Handle, WinHDC);
 void __fastcall TTileForm::FormMouseDown(TObject *Sender,
       TMouseButton Button, TShiftState Shift, int X, int Y)
 {
+if (X < 0 || X >= 128 || Y < 0 || Y >= 128)
+    return;
 button = Button;
 if (button == mbLeft)
     ((char *)TileImage.bmptr)[((Y >> 4) << 3) + (X >> 4)] = FGColor;
@@ -94,7 +96,8 @@ IsDrawing = true;
 void __fastcall TTileForm::FormMouseMove(TObject *Sender,
       TShiftState Shift, int X, int Y)
 {
-if (IsDrawing == false) return;
+if (!IsDrawing || X < 0 || X >= 128 || Y < 0 || Y >= 128)
+    return;
 if (button == mbLeft)
     ((char *)TileImage.bmptr)[((Y >> 4) << 3) + (X >> 4)] = FGColor;
 else

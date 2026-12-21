@@ -538,8 +538,8 @@ SendMessage(TileForm->Handle, WM_PAINT, 0, 0);
 
 void __fastcall TForm1::Copy1Click(TObject *Sender)
 {
-CopyWidth = EndXTile - StartYTile + 1;
-CopyHeight = EndYTile - StartYTile + 1;
+CopyWidth = abs(EndXTile - StartXTile) + 1;
+CopyHeight = abs(EndYTile - StartYTile) + 1;
 if(CopyImage123 != NULL)
     GlobalFree(CopyImage123);
 CopyImage123 = GlobalAlloc(GMEM_FIXED, (CopyWidth << 3) * (CopyHeight << 3));
